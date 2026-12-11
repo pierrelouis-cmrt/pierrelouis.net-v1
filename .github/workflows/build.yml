@@ -23,12 +23,18 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
       - name: Install dependencies
         run: npm ci
       - name: Build site
         run: npm run build
+      - name: Verify static archive
+        run: |
+          test -s dist/index.html && test -s dist/_headers
+          grep -q 'Blue Hour Tram' dist/index.html
+          test -z "$(find dist -iname '*.php' -print -quit)"
+          test ! -e dist/src/music.js
       - name: Publish build branch
         uses: peaceiris/actions-gh-pages@v4
         with:

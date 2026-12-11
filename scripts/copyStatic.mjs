@@ -89,7 +89,7 @@ const copySrcJs = async () => {
   }
 
   for (const entry of entries) {
-    if (!entry.isFile() || !entry.name.endsWith(".js")) continue;
+    if (!entry.isFile() || !entry.name.endsWith(".js") || entry.name === "music.js") continue;
     const src = path.join(srcDir, entry.name);
     const dest = path.join(outRoot, "src", entry.name);
     await copyFileSafe(src, dest, "src js");
@@ -120,6 +120,7 @@ const copyNowAssets = async () => {
 
 const ROOT_FILES = [
   ".htaccess",
+  "_headers",
   "android-chrome-192x192.png",
   "android-chrome-256x256.png",
   "apple-touch-icon.png",
@@ -135,7 +136,7 @@ const ROOT_FILES = [
 ];
 
 const DIRS_TO_COPY = [
-  { src: "api", dest: "api", label: "api" },
+
   { src: "now/lowres", dest: "now/lowres", label: "now lowres" },
   { src: "photos/pics", dest: "photos/pics", label: "photos pics" },
   { src: "projects/screenshots", dest: "projects/screenshots", label: "project screenshots" },
@@ -174,3 +175,6 @@ for (const dir of DIRS_TO_COPY) {
 
 await copySrcJs();
 await copyNowAssets();
+
+await writeFile(path.join(outRoot, "404.html"),
+  '<!doctype html><meta charset="utf-8"><title>Page not found</title><p>Page not found. <a href="/">Return to the archive</a></p>');
