@@ -53,10 +53,10 @@ const DEPLOY_EXTENSIONS = new Set([
   ".ttf",
   ".otf",
   ".eot",
-  ".php",
 ]);
 
 const DEPLOY_EXACT_EXCLUDES = new Set([
+  "src/music.js",
   "src/styles.css",
   "src/output-dev.css",
   "src/.output-temp.css",
@@ -83,8 +83,6 @@ const DEPLOY_PREFIX_EXCLUDES = [
   ".build-worktree/",
 ];
 
-const DEPLOY_NO_EXT_ALLOW = new Set([".htaccess"]);
-
 const isDeployable = (file) => {
   const normalized = file.replaceAll("\\", "/");
   if (DEPLOY_PREFIX_EXCLUDES.some((prefix) => normalized.startsWith(prefix))) {
@@ -96,8 +94,7 @@ const isDeployable = (file) => {
   if (DEPLOY_BASE_EXCLUDES.has(base)) return false;
 
   const ext = path.posix.extname(base).toLowerCase();
-  if (ext) return DEPLOY_EXTENSIONS.has(ext);
-  return DEPLOY_NO_EXT_ALLOW.has(base);
+  return DEPLOY_EXTENSIONS.has(ext);
 };
 
 const runId = Date.now().toString();

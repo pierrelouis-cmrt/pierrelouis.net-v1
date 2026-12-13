@@ -29,13 +29,16 @@ jobs:
         run: |
           npm ci --no-audit --no-fund
           npm run build
+          test -s dist/404.html
           test -s dist/_headers
           test ! -d dist/api
           test ! -e dist/src/music.js
+          grep -q 'Music · Demo' dist/index.html
           grep -q 'Blue Hour Tram' dist/index.html
+          grep -q 'The Paper Moons' dist/index.html
           test -s dist/index.html
-          find dist -type f \( -name .DS_Store -o -name .htaccess \) -delete
-          test -z "$(find dist \( -type l -o -iname '*.php' -o -name '.env*' -o -size +25M \) -print -quit)"
+          find dist -type f -name .DS_Store -delete
+          test -z "$(find dist \( -type l -o -name .htaccess -o -iname '*.php' -o -name '.env*' -o -size +25M \) -print -quit)"
           mkdir -p "$RUNNER_TEMP/publish"
           cp --parents wrangler.jsonc "$RUNNER_TEMP/publish/"
           mv dist "$RUNNER_TEMP/publish/"

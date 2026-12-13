@@ -119,7 +119,6 @@ const copyNowAssets = async () => {
 };
 
 const ROOT_FILES = [
-  ".htaccess",
   "_headers",
   "android-chrome-192x192.png",
   "android-chrome-256x256.png",
